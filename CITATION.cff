@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset, or verification code in academic research, please cite it as below."
+type: software
+title: "Hemilabile Pendant-Arm Activation and Spring-Loaded Ring Recoil in an Earth-Abundant Iron Dithiadiaza Hydride for Aqueous Carbon Dioxide Reduction and Rhodium-Free Coenzyme Regeneration"
+version: "1.0"
+date-released: "2026-11-30"
+doi: "10.5281/zenodo.24694302"
+authors:
+  - family-names: "Pirolo"
+    given-names: "Andrés Sebastián"
+    orcid: "https://orcid.org/0009-0004-3899-1222"
+    email: "lctrnc1@gmail.com"
+license: "PolyForm-Noncommercial-1.0.0"
+keywords:
+  - "Fe-NSNS2A"
+  - "Thermodynamic hydricity"
+  - "Explicit-aqua solvation"
+  - "CO2 reduction"
+  - "Rhodium-free coenzyme regeneration"
+  - "Biomimetic nicotinamides"
+references:
+  - type: article
+    title: "Quantum-Mechanical Repurposing of a Radiopharmaceutical Dithiadiaza Macrocycle as an Earth-Abundant Iron Hydrogen Evolution Electrocatalyst"
+    doi: "10.5281/zenodo.24635752"
+  - type: article
+    title: "Dual-Manifold Quantum Thermodynamics and Pareto-Breaking Electronic Reprogramming of Biomimetic Nicotinamide and Flavin Coenzymes for Accessible Biocatalysis"
+    doi: "10.5281/zenodo.24647394"

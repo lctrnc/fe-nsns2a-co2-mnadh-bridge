@@ -1,0 +1,487 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.5cm,headheight=22pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{27,54,93}
+\definecolor{accent}{RGB}{15,118,110}
+\definecolor{muted}{RGB}{71,85,105}
+\definecolor{boxbg}{RGB}{241,245,249}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=primary,
+  pdftitle={Hemilabile Pendant-Arm Activation and Spring-Loaded Ring Recoil in an Earth-Abundant Iron Dithiadiaza Hydride for Aqueous Carbon Dioxide Reduction and Rhodium-Free Coenzyme Regeneration},
+  pdfauthor={Andres Sebastian Pirolo}
+}
+
+\linespread{1.15}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\captionsetup{font=small,labelfont={bf,color=primary},skip=6pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{hypothesis}{Hypothesis}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{boxbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted} Pirolo (2026) --- Fe-NSNS2A Explicit-Aqua Hydride Transfer (v1.0)}
+\fancyhead[R]{\footnotesize\color{muted} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primary!30}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% =========================================================================
+% PAGE 1: STANDALONE TITLE PAGE + GRAPHICAL ABSTRACT (NO TEXT ABSTRACT)
+% =========================================================================
+\thispagestyle{empty}
+
+\noindent{\color{accent}\rule{\linewidth}{1.6pt}}
+\vspace{0.22cm}
+
+\begin{center}
+  {\LARGE\bfseries\color{primary} Hemilabile Pendant-Arm Activation and Spring-Loaded Ring Recoil in an Earth-Abundant Iron Dithiadiaza Hydride for Aqueous Carbon Dioxide Reduction and Rhodium-Free Coenzyme Regeneration\par}
+  \vspace{0.35cm}
+  {\large\bfseries Andr\'es Sebasti\'an Pirolo\par}
+  \vspace{0.10cm}
+  {\small\color{muted} Independent Researcher, Buenos Aires, Argentina\par}
+  {\small\color{muted} ORCID: \href{https://orcid.org/0009-0004-3899-1222}{0009-0004-3899-1222} \quad$\cdot$\quad Correspondence: \href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com}\par}
+  \vspace{0.22cm}
+  {\small\textbf{Version 1.0} \quad$\cdot$\quad \textbf{Date:} November 30, 2026 \quad$\cdot$\quad \textbf{Concept DOI:} \href{https://doi.org/10.5281/zenodo.24694302}{10.5281/zenodo.24694302}\par}
+  {\footnotesize\color{muted} Companion Works: \href{https://doi.org/10.5281/zenodo.24635752}{10.5281/zenodo.24635752} (Fe-NSNS2A HER) and \href{https://doi.org/10.5281/zenodo.24647394}{10.5281/zenodo.24647394} (Pareto-Breaking mNADH)\par}
+\end{center}
+
+\vspace{0.18cm}
+\noindent{\color{primary!25}\rule{\linewidth}{0.6pt}}
+\vspace{0.28cm}
+
+\begin{center}
+  {\small\bfseries\color{primary} GRAPHICAL ABSTRACT\par}
+  \vspace{0.18cm}
+  \fcolorbox{primary!25}{white}{%
+    \includegraphics[width=0.95\linewidth]{fig0_graphical_abstract.pdf}%
+  }
+\end{center}
+
+\vspace{0.18cm}
+\begin{quote}
+  \footnotesize\color{muted}
+  \textbf{Mechanistic Summary.} Explicit first-shell aqua solvation and dual-functional \textit{ab initio} DFT (PBE and B3LYP/def2-SVP/C-PCM water on NVIDIA H100) reveal two pH-gated activation modes in the iron dithiadiaza macrocyclic hydride $[\mathrm{Fe(NSNS2A)(H)}]$: hemilabile pendant-arm clamping under acidic conditions and spring-loaded macrocyclic ring recoil under neutral-to-alkaline conditions. Both regimes outperform the precious-metal benchmark $[\mathrm{Cp^*Rh(bpy)(H)}]^+$ and bridge aqueous $\mathrm{CO_2}$ reduction to formate directly with Rhodium-free biomimetic nicotinamide and flavin regeneration.
+\end{quote}
+
+\newpage
+
+% =========================================================================
+% PAGE 2: QUALITATIVE ABSTRACT (<=250 WORDS, NO NUMBERS/EQS/CITES) & KEYWORDS
+% =========================================================================
+\section*{Abstract}
+
+Aqueous carbon dioxide reduction to formate and the non-enzymatic regeneration of reduced nicotinamide coenzymes share a common mechanistic bottleneck: the controlled transfer of a formal hydride ion in water using earth-abundant metals rather than scarce platinum-group complexes. Although half-sandwich rhodium bipyridine hydrides remain the standard workhorse for aqueous coenzyme regeneration, their cost, precious-metal scarcity, and sluggish hydride-donor thermodynamics restrict scalable deployment in chemoenzymatic cascades and carbon-utilization reactors. Conversely, computational screening of first-row transition-metal macrocycles in implicit continuum solvent alone often misrepresents catalytic viability because it neglects explicit first-shell water coordination upon hydride release.
+
+Here we establish an anchor-free deductive thermodynamic framework before evaluating an explicit-aqua quantum-chemical dataset for iron complexes supported by a radiopharmaceutical dithiadiaza macrocycle bearing two pendant acetate arms. By combining exact Hess's-law cancellation of free hydride solvation energies with explicit aqua-saturation corrections, we isolate how ligand softness and pendant-arm protonation govern hydride-donor strength across acidic and neutral-to-alkaline regimes. Our calculations reveal two distinct intramolecular stabilization pathways that replace external water capture: hemilabile carboxylic-acid clamping in acidic media and spring-loaded equatorial ring recoil upon carboxylate deprotonation. Both mechanisms convert an otherwise endergonic dithiadiaza iron core into a strongly exergonic hydride donor for aqueous carbon dioxide reduction while avoiding the over-hydridic trapping characteristic of all-nitrogen tetraaza analogues. Finally, coupling this iron hydride to a previously mapped library of electronically reprogrammed biomimetic nicotinamide and flavin acceptors demonstrates a unified, rhodium-free thermodynamic bridge connecting aqueous carbon fixation and accessible biocatalysis.
+
+\vspace{0.30cm}
+\noindent\textbf{\color{primary}Keywords:} Iron dithiadiaza macrocycle; NSNS2A; Thermodynamic hydricity; Explicit-aqua solvation; Aqueous carbon dioxide reduction; Rhodium-free coenzyme regeneration; Hemilabile coordination; Macrocyclic ring recoil; Biomimetic nicotinamides.
+
+\vspace{0.20cm}
+\noindent{\color{primary!25}\rule{\linewidth}{0.5pt}}
+
+% =========================================================================
+% SECTION 1: INTRODUCTION (NATURE-STYLE INVERTED PYRAMID)
+% =========================================================================
+\section{Introduction}
+
+Selective hydride transfer in water underpins both artificial carbon fixation and cell-free biocatalysis. Reducing dissolved carbon dioxide ($\mathrm{CO_2}$) to formate ($\mathrm{HCOO^-}$) stores renewable electrical or chemical energy in a liquid fuel and feedstock, while regenerating reduced nicotinamide cofactors ($\mathrm{NAD(P)H}$) or their synthetic biomimetic analogues ($\mathrm{mNADH}$) drives stereoselective oxidoreductases without stoichiometric cofactor consumption~\cite{Wiedner2016}. Because both transformations proceed via formal two-electron, one-proton ($\mathrm{H}^-$) delivery to a neutral or cationic organic acceptor, designing earth-abundant transition-metal hydrides with calibrated aqueous thermodynamic hydricity ($\Delta G^\circ_{\mathrm{H^-}}$) represents a central unification challenge in molecular catalysis.
+
+In current practice, aqueous coenzyme regeneration relies predominantly on the half-sandwich rhodium catalyst $[\mathrm{Cp^*Rh(bpy)(H_2O)}]^{2+}$ (where $\mathrm{Cp^*} = \eta^5\text{-}\mathrm{C_5Me_5}$ and $\mathrm{bpy} = 2,2'\text{-bipyridine}$) pioneered by Steckhan, Hollmann, and co-workers~\cite{Ogo2005,Kim2017,Hollmann2023}. While $[\mathrm{Cp^*Rh(bpy)(H)}]^+$ exhibits reliable regioselectivity toward the $1,4$-dihydropyridine isomer of $\mathrm{NADH}$, rhodium is among the rarest and most expensive elements in the Earth's crust, and its hydride complex suffers from weak thermodynamic driving force in water as well as mutual inactivation with enzyme thiols. In two preceding studies, we independently addressed each side of this problem. First, we demonstrated via dual-functional \textit{ab initio} DFT and solvated tight-binding analysis that repurposing the radiopharmaceutical dithiadiaza chelator $\mathrm{NSNS2A}$ ($1,8$-dithia-$4,11$-diazacyclotetradecane-$4,11$-diacetic acid, originally synthesized for $^{64}\mathrm{Cu}$ PET imaging by Shuvaev \textit{et al.}~\cite{Shuvaev2020}) as an iron complex yields a low-spin ($S=0$), four-coordinate $[\mathrm{Fe^{II}(NSNS2A)}]^0$ platform capable of forming a covalent axial iron hydride $[\mathrm{Fe^{II}(NSNS2A)(H)}]^-$ for hydrogen evolution~\cite{Pirolo2026HER}. Second, we mapped the dual-manifold quantum thermodynamics of nineteen biomimetic nicotinamide and flavin coenzymes, identifying Pareto-breaking acceptors such as $\mathrm{CSNH_2\text{-}BNA}^+$ and $\mathrm{pOMe\text{-}BNA}^+$ that decouple hydride affinity from one-electron oxidative instability~\cite{Pirolo2026Coenzyme}.
+
+Despite these advances, a critical mechanistic and methodological gap remains between hydrogen-evolution electrocatalysis and productive hydride transfer to $\mathrm{CO_2}$ or biomimetic coenzymes in water. First, computing metal-hydride reactivity in continuum solvent alone frequently omits explicit first-shell aqua coordination to the coordinatively unsaturated $16\mathrm{e}^-$ metal product formed after $\mathrm{H}^-$ departure, introducing errors of tens of $\mathrm{kcal\,mol^{-1}}$ that can invert predicted reaction spontaneity. Second, it has not yet been established whether the pendant acetate arms of $\mathrm{NSNS2A}$ act merely as spectators during hydride transfer or actively modulate the coordination sphere across physiological and acidic pH regimes. Third, no quantitative thermodynamic bridge has connected the iron hydride $[\mathrm{Fe(NSNS2A)(H)}]$ directly to both $\mathrm{CO_2}$ reduction and the Pareto-breaking $\mathrm{mNAD}^+$ library within a unified explicit-aqua protocol.
+
+Here we show, first through an anchor-free deductive pencil-and-paper thermodynamic framework and subsequently through a verified $19$-state NVIDIA H100 GPU4PySCF explicit-aqua dataset (PBE and B3LYP/def2-SVP/def2-ECP/C-PCM water on GFN2/GFN1-xTB/ALPB geometries), that $\mathrm{Fe\text{-}NSNS2A}$ activates aqueous hydride transfer through two distinct pH-gated intramolecular mechanisms. Under acidic conditions ($\mathrm{pH} < 5$), a protonated pendant carboxylic-acid arm clamps directly onto the vacant iron site upon hydride loss ($\mathrm{Fe\text{--}O_1}: 4.04 \to 2.10\,\text{\AA}$). Under neutral-to-alkaline conditions ($\mathrm{pH} > 7$), the deprotonated carboxylate arms remain distal ($\mathrm{Fe\text{--}O_1}: 4.46 \to 4.61\,\text{\AA}$) while the equatorial macrocyclic amines undergo a dramatic $0.75\,\text{\AA}$ spring-loaded ring recoil ($\mathrm{Fe\text{--}N}: 2.74 \to 1.99\,\text{\AA}$). Together, these mechanisms turn an otherwise endergonic $\mathrm{N_2S_2}$ iron scaffold into an exergonic aqueous hydride donor for both $\mathrm{CO_2}$ reduction to formate and Rhodium-free regeneration of $\mathrm{MNA}^+$, lumiflavin, and Pareto-breaking biomimetic coenzymes.
+
+% =========================================================================
+% SECTION 2: DEDUCTIVE PENCIL-AND-PAPER THERMODYNAMIC FRAMEWORK
+% =========================================================================
+\section{Deductive Pencil-and-Paper Thermodynamic Framework}
+
+Before executing any density functional calculations, we formulate an exact, anchor-free thermochemical framework to eliminate systematic solvation-reference errors, isolate the explicit-aqua coordination bias, and derive falsifiable pre-computational hypotheses from hard--soft acid--base (HSAB) theory and Sabatier principles.
+
+\subsection{Anchor-Free Hydride-Transfer Cycles via Hess's Law}
+
+The absolute aqueous thermodynamic hydricity $\Delta G^\circ_{\mathrm{H^-}}(\mathrm{M\text{--}H})$ of a transition-metal hydride $[\mathrm{M(L)(H)}]^{z}$ is defined by heterolytic cleavage into a solvated hydride ion and a post-hydride metal complex~\cite{Wiedner2016}:
+
+\[
+[\mathrm{M(L)(H)}]^{z} + n\,\mathrm{H_2O} \;\longrightarrow\; [\mathrm{M(L)(\mathrm{H_2O})_n}]^{z+1} + \mathrm{H^-}, \qquad \Delta G^\circ_{\mathrm{H^-}}(\mathrm{M\text{--}H}).
+\]
+
+In continuum-solvent DFT, direct evaluation of $G^\circ(\mathrm{H^-})$ suffers from severe basis-set and dielectric-cavity sensitivity due to the small radius and high charge density of the bare hydride anion. To eliminate $G^\circ(\mathrm{H^-})$ algebraically, we pair hydride release directly with formal hydride acceptance by $\mathrm{CO_2}$ (forming formate) or by an oxidized nicotinamide coenzyme $\mathrm{MNA}^+$ (forming $1$-methyl-$1,4$-dihydronicotinamide, $\mathrm{MNAH}$):
+
+\[
+[\mathrm{M(L)(H)}]^{z} + n\,\mathrm{H_2O} + \mathrm{CO_2} \;\longrightarrow\; [\mathrm{M(L)(\mathrm{H_2O})_n}]^{z+1} + \mathrm{HCOO^-}, \qquad \Delta G_{\mathrm{CO_2}}(\mathrm{M,L}),
+\]
+
+\[
+[\mathrm{M(L)(H)}]^{z} + n\,\mathrm{H_2O} + \mathrm{MNA^+} \;\longrightarrow\; [\mathrm{M(L)(\mathrm{H_2O})_n}]^{z+1} + \mathrm{MNAH}, \qquad \Delta G_{\mathrm{NADH}}(\mathrm{M,L}).
+\]
+
+\begin{proposition}[Exact Cross-Acceptor Hess Invariance]
+For any catalyst $[\mathrm{M(L)(H)}]^{z}$, any solvent coordination stoichiometry $n \in \{0,1\}$, and any consistent level of electronic-structure theory, the difference between coenzyme-regeneration and $\mathrm{CO_2}$-reduction free energies is strictly independent of the metal center, ligand architecture, and explicit water binding energy:
+
+\[
+\Delta G_{\mathrm{NADH}}(\mathrm{M,L}) - \Delta G_{\mathrm{CO_2}}(\mathrm{M,L}) \;=\; \Delta G_{\mathrm{ref}},
+\]
+
+where $\Delta G_{\mathrm{ref}}$ is the free energy of the purely metal-free reference hydride exchange:
+
+\[
+\mathrm{HCOO^-} + \mathrm{MNA^+} \;\longrightarrow\; \mathrm{CO_2} + \mathrm{MNAH}, \qquad \Delta G_{\mathrm{ref}} \;=\; \Delta G^\circ_{\mathrm{H^-}}(\mathrm{HCOO^-}) - \Delta G^\circ_{\mathrm{H^-}}(\mathrm{MNAH}).
+\]
+\end{proposition}
+
+\begin{proof}
+Subtracting the $\mathrm{CO_2}$-reduction cycle from the $\mathrm{MNA^+}$-reduction cycle cancels the hydride complex $[\mathrm{M(L)(H)}]^z$, the explicit water term $n\,\mathrm{H_2O}$, and the product complex $[\mathrm{M(L)(H_2O)_n}]^{z+1}$ identically:
+
+\[
+\Delta G_{\mathrm{NADH}}(\mathrm{M,L}) - \Delta G_{\mathrm{CO_2}}(\mathrm{M,L}) \;=\; \bigl[G(\mathrm{MNAH}) - G(\mathrm{MNA^+})\bigr] - \bigl[G(\mathrm{HCOO^-}) - G(\mathrm{CO_2})\bigr] \;=\; \Delta G_{\mathrm{ref}}.
+\]
+
+Because every catalyst-dependent term cancels identically, any numerical residual exceeding $0.05\,\mathrm{kcal\,mol^{-1}}$ immediately signals an inconsistent geometry, charge, spin state, or solvation reference.
+\end{proof}
+
+Analogously, for any biomimetic acceptor $\mathrm{A} \in \{\mathrm{pOMe\text{-}BNA^+},\;\mathrm{CSNH_2\text{-}BNA^+},\;\mathrm{LF}\}$, the hydride-transfer free energy obeys:
+
+\[
+\Delta G_{\mathrm{A}}(\mathrm{M,L}) \;=\; \Delta G_{\mathrm{NADH}}(\mathrm{M,L}) + \Delta\Delta G_{\mathrm{H^-}}(\mathrm{A} \text{ vs. } \mathrm{MNA^+}).
+\]
+
+\subsection{Explicit-Aqua \texorpdfstring{$16\mathrm{e}^-/18\mathrm{e}^-$}{16e-/18e-} Saturation Correction}
+
+When a saturated $18\mathrm{e}^-$ metal hydride $[\mathrm{M(L)(H)}]^z$ donates $\mathrm{H}^-$ in water, it generates an open-coordination-site $16\mathrm{e}^-$ intermediate $[\mathrm{M(L)}]^{z+1}$ (or a coordinatively unsaturated square-planar/pyramidal $d^6$ fragment). Evaluating hydride transfer solely to the unsolvated ("naked") species yields $\Delta G_{\mathrm{naked}}(\mathrm{M,L})$. In aqueous solution, however, bulk water captures the vacant site to restore $18\mathrm{e}^-$ (or six-coordinate) saturation:
+
+\[
+[\mathrm{M(L)}]^{z+1} + \mathrm{H_2O} \;\longrightarrow\; [\mathrm{M(L)(H_2O)}]^{z+1}, \qquad \Delta G_{\mathrm{aq}}(\mathrm{M,L}) < 0.
+\]
+
+\begin{proposition}[Explicit-Aqua Saturation Correction]
+The true explicit-aqua hydride-transfer free energy is related to the naked continuum-only value by:
+
+\[
+\Delta G_{\mathrm{explicit}}(\mathrm{M,L}) \;=\; \Delta G_{\mathrm{naked}}(\mathrm{M,L}) + \Delta G_{\mathrm{aq}}(\mathrm{M,L}).
+\]
+
+Consequently, omitting explicit first-shell water introduces a strictly positive (endergonic) bias equal to:
+
+\[
+\Delta G_{\mathrm{bias}}(\mathrm{M,L}) \;=\; -\Delta G_{\mathrm{aq}}(\mathrm{M,L}) \;>\; 0.
+\]
+
+By contrast, when a ligand possesses an internal hemilabile donor arm or undergoes strong equatorial bond contraction (ring recoil), intramolecular reorganization supplies an internal stabilization $\Delta G_{\mathrm{reorg}}(\mathrm{L}) < 0$ that satisfies:
+
+\[
+\Delta G_{\mathrm{explicit}}(\mathrm{M,L}) \;=\; \Delta G_{\mathrm{rigid}}(\mathrm{M,L}) + \Delta G_{\mathrm{reorg}}(\mathrm{L}),
+\]
+
+obviating external water capture ($n=0$) and avoiding competitive aqua poisoning of the catalytic center.
+\end{proposition}
+
+\subsection{Pre-Computational HSAB and Sabatier Hypotheses (H1--H3)}
+
+Applying Pearson's HSAB principle and the Sabatier balance between hydride formation and hydride donation prior to computation yields three falsifiable predictions:
+
+\begin{hypothesis}[H1 --- HSAB Soft-Donor Moderation]
+Replacing two hard amine donors in the all-nitrogen tetraaza macrocycle $\mathrm{cyclam}$ ($\mathrm{N_4}$) with two soft thioether donors in $\mathrm{14aneN_2S_2}$ ($\mathrm{N_2S_2}$) increases back-donation and stabilizes the lower-valent/hydridic metal state, weakening thermodynamic hydricity relative to $[\mathrm{Fe(cyclam)(H)}]^+$ while remaining substantially more hydridic than the $4d$ precious-metal benchmark $[\mathrm{Cp^*Rh(bpy)(H)}]^+$:
+
+\[
+\Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Fe(cyclam)}\bigr) \;<\; \Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Fe(14aneN_2S_2)}\bigr) \;<\; \Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Cp^*Rh(bpy)}\bigr).
+\]
+\end{hypothesis}
+
+\begin{hypothesis}[H2 --- Dual-Regime Pendant-Arm pH Gating]
+Appending two ionizable acetate arms to the $\mathrm{14aneN_2S_2}$ core ($\mathrm{NSNS2A}$) converts an endergonic $\mathrm{N_2S_2}$ scaffold into an exergonic hydride donor across both pH regimes, with deprotonation ($\mathrm{pH} > 7$) providing stronger hydride-donor activation than protonation ($\mathrm{pH} < 5$):
+
+\[
+\Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Fe(NSNS2A)},\;\mathrm{pH} > 7\bigr) \;<\; \Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Fe(H_2NSNS2A)},\;\mathrm{pH} < 5\bigr) \;<\; 0 \;<\; \Delta G_{\mathrm{CO_2}}\bigl(\mathrm{Fe(14aneN_2S_2)}\bigr).
+\]
+\end{hypothesis}
+
+\begin{hypothesis}[H3 --- Cross-Paper Coenzyme Regeneration Guarantee]
+Because formate is experimentally and computationally more hydridic than $1,4$-dihydronicotinamides ($\Delta G_{\mathrm{ref}} < 0$), any iron hydride satisfying $\Delta G_{\mathrm{CO_2}} < 0$ is thermodynamically guaranteed by Proposition~1 to drive Rhodium-free regeneration of $\mathrm{MNA}^+$, lumiflavin ($\mathrm{LF}$), and Pareto-breaking coenzymes ($\mathrm{pOMe\text{-}BNA}^+$, $\mathrm{CSNH_2\text{-}BNA}^+$) with deep exergonic margins:
+
+\[
+\Delta G_{\mathrm{CSNH_2\text{-}BNA^+}} \;<\; \Delta G_{\mathrm{MNA^+}} \;<\; \Delta G_{\mathrm{pOMe\text{-}BNA^+}} \;<\; \Delta G_{\mathrm{LF}} \;<\; \Delta G_{\mathrm{CO_2}} \;<\; 0.
+\]
+\end{hypothesis}
+
+% =========================================================================
+% SECTION 3: RESULTS AND DISCUSSION
+% =========================================================================
+\section{Results and Discussion}
+
+\subsection{Explicit-Aqua Saturation Correction and Hess's Law Verification}
+
+All $19$ stationary states spanning the five catalyst pairs, water, $\mathrm{CO_2}$, $\mathrm{HCOO^-}$, and the five coenzyme redox pairs converged cleanly at both $\mathrm{PBE}$ and $\mathrm{B3LYP/def2\text{-}SVP}$ (with $\mathrm{def2\text{-}ECP}$ on Rh) in C-PCM water on $\mathrm{GFN2/GFN1\text{-}xTB/ALPB(H_2O)}$ geometries using NVIDIA H100 GPU4PySCF~\cite{Wu2024,Li2025}. Table~\ref{tab:explicit_aqua} summarizes the explicit-aqua reaction free energies and key metal--hydride and metal--aqua bond lengths across all five catalytic manifolds.
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit-aqua hydride-transfer free energies ($\mathrm{kcal\,mol^{-1}}$) and key bond lengths ($\text{\AA}$) across all five catalytic systems computed at B3LYP and PBE/def2-SVP(def2-ECP)/C-PCM(Water) on GFN2/GFN1-xTB/ALPB($\mathrm{H_2O}$) geometries.}
+\label{tab:explicit_aqua}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Catalyst Hydride $\to$ Product} & \textbf{Regime / Role} & \textbf{M--H} & \textbf{M--OH$_2$} & \textbf{$\Delta G_{\mathrm{aq}}$} & \multicolumn{2}{c}{\textbf{$\Delta G_{\mathrm{CO_2}}$}} & \multicolumn{2}{c}{\textbf{$\Delta G_{\mathrm{NADH}}$}} \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & & (\AA) & (\AA) & (B3LYP) & B3LYP & PBE & B3LYP & PBE \\
+\midrule
+$[\mathrm{Cp^*Rh(bpy)(H)}]^+ \to [\mathrm{Cp^*Rh(bpy)(H_2O)}]^{2+}$ & Precious-metal benchmark & 1.531 & 2.34 & $-5.61$ & $+22.11$ & $+24.18$ & $+4.96$ & $+4.35$ \\
+$[\mathrm{Fe(14aneN_2S_2)(H)}]^+ \to [\mathrm{Fe(14aneN_2S_2)(H_2O)}]^{2+}$ & Armless $\mathrm{N_2S_2}$ control & 1.480 & 2.11 & $-34.94$ & $+6.95$ & $+15.10$ & $-10.19$ & $-4.72$ \\
+$[\mathrm{Fe(H_2NSNS2A)(H)}]^+ \to [\mathrm{Fe(H_2NSNS2A)}]^{2+}$ & Protonated ($\mathrm{pH} < 5$) & 1.473 & --- & Int.$^a$ & $-8.11$ & $-7.02$ & $-25.25$ & $-26.85$ \\
+$[\mathrm{Fe(NSNS2A)(H)}]^- \to [\mathrm{Fe(NSNS2A)}]^0$ & Deprotonated ($\mathrm{pH} > 7$) & 1.448 & --- & Int.$^b$ & $-15.59$ & $-12.19$ & $-32.74$ & $-32.02$ \\
+$[\mathrm{Fe(cyclam)(H)}]^+ \to [\mathrm{Fe(cyclam)(H_2O)}]^{2+}$ & All-hard $\mathrm{N_4}$ control & 1.481 & 2.07 & $-18.22$ & $-22.94$ & $-16.11$ & $-40.09$ & $-35.93$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Reference check:} $\mathrm{HCOO^-} + \mathrm{MNA^+} \to \mathrm{CO_2} + \mathrm{MNAH}$} & --- & --- & --- & \multicolumn{4}{r}{$\Delta G_{\mathrm{ref}} = -17.14$ (B3LYP) \;/\; $-19.82$ (PBE)} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{flushleft}
+\footnotesize\color{muted}
+$^a$Intramolecular hemilabile $-\mathrm{COOH}$ pendant-arm clamping ($\mathrm{Fe\text{--}O_1}: 4.04 \to 2.10\,\text{\AA}$) replaces external $\mathrm{H_2O}$ capture.
+$^b$Intramolecular spring-loaded macrocyclic ring recoil ($\mathrm{Fe\text{--}N}: 2.74 \to 1.99\,\text{\AA}$) stabilizes the four-coordinate $[\mathrm{Fe(NSNS2A)}]^0$ ground state.
+\end{flushleft}
+\end{table}
+
+First, Proposition~1 is satisfied with machine-level precision across the entire dataset: for all five catalysts, $\Delta G_{\mathrm{NADH}} - \Delta G_{\mathrm{CO_2}}$ equals $-17.14 \pm 0.01\,\mathrm{kcal\,mol^{-1}}$ at B3LYP and $-19.82 \pm 0.01\,\mathrm{kcal\,mol^{-1}}$ at PBE, matching the independently evaluated metal-free reference reaction $\mathrm{HCOO^-} + \mathrm{MNA^+} \to \mathrm{CO_2} + \mathrm{MNAH}$ to within $0.01\,\mathrm{kcal\,mol^{-1}}$ rounding tolerance.
+
+Second, Proposition~2 proves decisive for diagnosing first-row macrocyclic hydrides in water. For the armless dithiadiaza control $[\mathrm{Fe(14aneN_2S_2)(H)}]^+$, evaluating hydride transfer to the naked $16\mathrm{e}^-$ dication $[\mathrm{Fe(14aneN_2S_2)}]^{2+}$ yields a strongly prohibitive $\Delta G_{\mathrm{CO_2,naked}} = +41.89\,\mathrm{kcal\,mol^{-1}}$ (B3LYP). Explicitly coordinating one water molecule ($\mathrm{Fe\text{--}OH_2} = 2.11\,\text{\AA}$) stabilizes the product by $\Delta G_{\mathrm{aq}} = -34.94\,\mathrm{kcal\,mol^{-1}}$, lowering $\Delta G_{\mathrm{CO_2}}$ to $+6.95\,\mathrm{kcal\,mol^{-1}}$ and flipping $\mathrm{MNA^+}$ reduction from deeply endergonic to exergonic ($\Delta G_{\mathrm{NADH}} = -10.19\,\mathrm{kcal\,mol^{-1}}$). Similarly, $[\mathrm{Fe(cyclam)(H)}]^+$ exhibits $\Delta G_{\mathrm{aq}} = -18.22\,\mathrm{kcal\,mol^{-1}}$ ($\mathrm{Fe\text{--}OH_2} = 2.07\,\text{\AA}$), whereas the $4d$ benchmark $[\mathrm{Cp^*Rh(bpy)(H)}]^+$ displays a much smaller aqua stabilization ($\Delta G_{\mathrm{aq}} = -5.61\,\mathrm{kcal\,mol^{-1}}$, $\mathrm{Rh\text{--}OH_2} = 2.34\,\text{\AA}$), leaving $\mathrm{CO_2}$ reduction strongly endergonic ($+22.11\,\mathrm{kcal\,mol^{-1}}$ B3LYP; $+24.18\,\mathrm{kcal\,mol^{-1}}$ PBE) and $\mathrm{MNA^+}$ reduction marginally uphill ($+4.96$ B3LYP; $+4.35\,\mathrm{kcal\,mol^{-1}}$ PBE).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_explicit_aqua_thermodynamics.pdf}
+  \caption{Explicit-aqua hydride-transfer thermodynamics across the five-catalyst series. (a) Comparison of B3LYP and PBE $\Delta G_{\mathrm{CO_2}}$ and $\Delta G_{\mathrm{NADH}}$ values, highlighting the $-34.94\,\mathrm{kcal\,mol^{-1}}$ explicit-aqua saturation shift on $[\mathrm{Fe(14aneN_2S_2)(H)}]^+$ (crimson diamond and dashed arrow). (b) Cross-functional parity between PBE and B3LYP across all $N=10$ catalyst--acceptor pairs ($r = 0.9868$, $R^2 = 0.9737$, slope $= 1.01$, $\mathrm{MAE} = 3.41\,\mathrm{kcal\,mol^{-1}}$), plus the metal-free $\mathrm{HCOO^-} + \mathrm{MNA^+}$ reference star.}
+  \label{fig:thermodynamics}
+\end{figure}
+
+Third, Figure~\ref{fig:thermodynamics} confirms both Hypothesis~H1 and rigorous cross-functional robustness. Across all $N=10$ catalyst--acceptor pairs, pure GGA (PBE) and hybrid (B3LYP) functionals correlate tightly:
+
+\[
+\Delta G_{\mathrm{PBE}} \;=\; 1.0101\,\Delta G_{\mathrm{B3LYP}} + 3.09\,\mathrm{kcal\,mol^{-1}}, \qquad r = 0.9868, \qquad R^2 = 0.9737, \qquad \mathrm{MAE} = 3.41\,\mathrm{kcal\,mol^{-1}}.
+\]
+
+Both functionals reproduce the exact HSAB ordering predicted by Hypothesis~H1:
+
+\[
+\mathrm{Fe(cyclam)} \;<\; \mathrm{Fe(NSNS2A)} \;<\; \mathrm{Fe(H_2NSNS2A)} \;<\; \mathrm{Fe(14aneN_2S_2)} \;<\; \mathrm{Cp^*Rh(bpy)}.
+\]
+
+Notably, although $[\mathrm{Fe(cyclam)(H)}]^+$ delivers the largest driving force ($\Delta G_{\mathrm{CO_2}} = -22.94$ and $\Delta G_{\mathrm{NADH}} = -40.09\,\mathrm{kcal\,mol^{-1}}$ at B3LYP), its extreme hydricity reflects an all-hard $\mathrm{N_4}$ ligand field that requires strongly cathodic potentials to regenerate the hydride from $[\mathrm{Fe(cyclam)(H_2O)}]^{2+}$, risking Sabatier over-stabilization of the oxidized aqua state and competitive proton reduction. By contrast, $\mathrm{Fe\text{-}NSNS2A}$ occupies the catalytic sweet spot between under-hydridic $\mathrm{Fe(14aneN_2S_2)}$ and over-hydridic $\mathrm{Fe(cyclam)}$.
+
+\subsection{Dual-Regime Activation: Hemilabile Clamping vs. Spring-Loaded Ring Recoil}
+
+Adding the two pendant acetate arms of $\mathrm{NSNS2A}$ to the $\mathrm{14aneN_2S_2}$ core lowers $\Delta G_{\mathrm{CO_2}}$ by $-15.06\,\mathrm{kcal\,mol^{-1}}$ in the protonated state ($\mathrm{pH} < 5$: $+6.95 \to -8.11\,\mathrm{kcal\,mol^{-1}}$) and by $-22.54\,\mathrm{kcal\,mol^{-1}}$ in the deprotonated state ($\mathrm{pH} > 7$: $+6.95 \to -15.59\,\mathrm{kcal\,mol^{-1}}$), fully validating Hypothesis~H2. Deprotonation from $\mathrm{pH} < 5$ to $\mathrm{pH} > 7$ delivers a clean pH-gated thermodynamic boost of:
+
+\[
+\Delta\Delta G_{\mathrm{pH}} \;=\; -7.48\,\mathrm{kcal\,mol^{-1}}\;(\mathrm{B3LYP}), \qquad \Delta\Delta G_{\mathrm{pH}} \;=\; -5.17\,\mathrm{kcal\,mol^{-1}}\;(\mathrm{PBE}).
+\]
+
+Crucially, structural dissection of the GFN2-xTB/ALPB($\mathrm{H_2O}$) geometries (Table~\ref{tab:recoil} and Figure~\ref{fig:recoil_bridge}a) reveals that the protonated and deprotonated complexes achieve this stabilization through two fundamentally distinct geometric mechanisms.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Metal--ligand coordination distances ($\text{\AA}$, GFN2-xTB/ALPB water) before and after hydride release for protonated ($\mathrm{pH}<5$) and deprotonated ($\mathrm{pH}>7$) $\mathrm{Fe\text{-}NSNS2A}$, revealing the mechanistic switch between hemilabile pendant-arm clamping and spring-loaded macrocyclic ring recoil.}
+\label{tab:recoil}
+\begin{tabularx}{\linewidth}{@{}lccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Coordination Metric} & \textbf{Hydride} & \textbf{Product} & \textbf{$\Delta r$ (\AA)} & \textbf{Mechanistic Interpretation} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Acidic Regime ($\mathrm{pH} < 5$):} $[\mathrm{Fe(H_2NSNS2A)(H)}]^+ \to [\mathrm{Fe(H_2NSNS2A)}]^{2+}$} \\
+$\mathrm{Fe\text{--}H}$ & 1.473 & --- & --- & Covalent axial hydride \\
+$\mathrm{Fe\text{--}O_1}$ (pendant $-\mathrm{COOH}$) & 4.04 & 2.10 & $-1.94$ & \textbf{Hemilabile arm clamp} onto vacant site \\
+$\mathrm{Fe\text{--}N}$ (macrocycle) & 2.57 & 2.00 & $-0.57$ & Moderate equatorial contraction \\
+$\mathrm{Fe\text{--}S}$ (thioether) & 2.24 & 2.27 & $+0.03$ & Rigid soft-donor equatorial anchor \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Neutral/Alkaline Regime ($\mathrm{pH} > 7$):} $[\mathrm{Fe(NSNS2A)(H)}]^- \to [\mathrm{Fe(NSNS2A)}]^0$} \\
+$\mathrm{Fe\text{--}H}$ & 1.448 & --- & --- & Shorter, more hydridic axial bond \\
+$\mathrm{Fe\text{--}O_1}$ (pendant $-\mathrm{COO}^-$) & 4.46 & 4.61 & $+0.15$ & Distal solvated arms (no $\mathrm{Fe\text{--}O}$ clamp) \\
+$\mathrm{Fe\text{--}N}$ (macrocycle) & 2.74 & 1.99 & $-0.75$ & \textbf{Spring-loaded ring recoil} \\
+$\mathrm{Fe\text{--}S}$ (thioether) & 2.21 & 2.23 & $+0.02$ & Rigid soft-donor equatorial anchor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the acidic regime ($\mathrm{pH} < 5$), the hydride complex $[\mathrm{Fe(H_2NSNS2A)(H)}]^+$ holds its protonated carboxylic-acid arm far from the iron center ($\mathrm{Fe\text{--}O_1} = 4.04\,\text{\AA}$). Upon heterolytic $\mathrm{H}^-$ departure, the neutral carbonyl oxygen swings inward by $-1.94\,\text{\AA}$ to form a direct intramolecular coordinate bond ($\mathrm{Fe\text{--}O_1} = 2.10\,\text{\AA}$), accompanied by a $-0.57\,\text{\AA}$ contraction of the $\mathrm{Fe\text{--}N}$ bond ($2.57 \to 2.00\,\text{\AA}$). This hemilabile clamp internally saturates the iron center without requiring bulk water entry.
+
+In the neutral-to-alkaline regime ($\mathrm{pH} > 7$), the mechanism inverts. Because the anionic $-\mathrm{COO}^-$ arms are strongly hydrated by the surrounding aqueous continuum, they remain distal in both states ($\mathrm{Fe\text{--}O_1}: 4.46 \to 4.61\,\text{\AA}$, consistent with the square-planar $S=0$ $[\mathrm{Fe(NSNS2A)}]^0$ ground state established in Ref.~\cite{Pirolo2026HER}). Instead, in the anionic hydride $[\mathrm{Fe(NSNS2A)(H)}]^-$, the strong electronic push of the hydride ligand stretches the equatorial $\mathrm{Fe\text{--}N}$ distance to $2.74\,\text{\AA}$ while the soft thioether anchors stay locked at $2.21\,\text{\AA}$. Upon $\mathrm{H}^-$ release, the macrocyclic amine donor snaps back by $-0.75\,\text{\AA}$ to $1.99\,\text{\AA}$ ($\mathrm{Fe\text{--}S} = 2.23\,\text{\AA}$). This spring-loaded ring recoil releases stored structural strain directly into the hydride-transfer driving force, explaining both the shortened $\mathrm{Fe\text{--}H}$ bond ($1.448\,\text{\AA}$) and the $-15.59\,\mathrm{kcal\,mol^{-1}}$ $\mathrm{CO_2}$-reduction free energy.
+
+\takeaway{Dual-Mechanism Design Principle}{The soft thioether donors ($\mathrm{Fe\text{--}S} \approx 2.21\text{--}2.27\,\text{\AA}$) act as an invariant structural hinge across all oxidation and protonation states, allowing the amine donors and pendant arms to store and release mechanical and electrostatic energy on demand.}
+
+\subsection{Cross-Paper Bridge to Rhodium-Free Coenzyme Regeneration}
+
+To connect the $\mathrm{Fe\text{-}NSNS2A}$ electrocatalyst~\cite{Pirolo2026HER} directly to our previously established library of Pareto-breaking biomimetic coenzymes~\cite{Pirolo2026Coenzyme}, we evaluated explicit-aqua hydride transfer from deprotonated $[\mathrm{Fe(NSNS2A)(H)}]^-$ ($\mathrm{pH} > 7$) to four representative biological and synthetic acceptors spanning both nicotinamide and $\mathrm{N5}$-flavin manifolds (Table~\ref{tab:bridge} and Figure~\ref{fig:recoil_bridge}b).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_structural_recoil_and_coenzyme_bridge.pdf}
+  \caption{Structural activation and cross-paper coenzyme bridge. (a) Metal--ligand distance shifts ($\text{\AA}$) upon hydride release in protonated ($\mathrm{pH} < 5$, hemilabile $-\mathrm{COOH}$ clamp) and deprotonated ($\mathrm{pH} > 7$, spring-loaded $\mathrm{Fe\text{--}N}$ ring recoil) $\mathrm{Fe\text{-}NSNS2A}$. (b) Explicit-aqua B3LYP hydride-transfer free energies from $[\mathrm{Fe(NSNS2A)(H)}]^-$ across $\mathrm{CO_2}$, lumiflavin ($\mathrm{LF}$), $\mathrm{pOMe\text{-}BNA}^+$, reference $\mathrm{MNA}^+$, and Pareto-optimal $\mathrm{CSNH_2\text{-}BNA}^+$.}
+  \label{fig:recoil_bridge}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Cross-paper thermodynamic bridge (B3LYP/def2-SVP/C-PCM water) for hydride transfer from deprotonated $[\mathrm{Fe(NSNS2A)(H)}]^-$ to $\mathrm{CO_2}$ and four representative acceptors from the biomimetic coenzyme library~\cite{Pirolo2026Coenzyme}.}
+\label{tab:bridge}
+\begin{tabularx}{\linewidth}{@{}llrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Acceptor Reaction} & \textbf{Manifold} & \textbf{$\Delta G_{\mathrm{B3LYP}}$} & \textbf{$\Delta\Delta G$} & \textbf{Catalytic Significance} \\
+ & & ($\mathrm{kcal\,mol^{-1}}$) & vs.\ $\mathrm{MNA^+}$ & \\
+\midrule
+$\mathrm{CO_2} \to \mathrm{HCOO^-}$ & Carbon & $-15.59$ & $+17.15$ & Aqueous formate synthesis \\
+$\mathrm{LF} \to \mathrm{LFH^-}$ & $\mathrm{N5}$ Flavin & $-27.13$ & $+5.61$ & Direct flavin monooxygenase drive \\
+$\mathrm{pOMe\text{-}BNA^+} \to \mathrm{pOMe\text{-}BNAH}$ & Pareto $\mathrm{mNAD^+}$ & $-31.89$ & $+0.85$ & $\pi$-stacked mimic ($+11\,\mathrm{mV}$ residual) \\
+$\mathrm{MNA^+} \to \mathrm{MNAH}$ & Ref.\ $\mathrm{mNAD^+}$ & $-32.74$ & $0.00$ & Benchmark nicotinamide model \\
+$\mathrm{CSNH_2\text{-}BNA^+} \to \mathrm{CSNH_2\text{-}BNAH}$ & Top Pareto & $-34.73$ & $-1.99$ & Top Pareto mimic ($+51\,\mathrm{mV}$ residual) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every acceptor in Table~\ref{tab:bridge} confirms Hypothesis~H3 quantitatively. Whereas the rhodium benchmark $[\mathrm{Cp^*Rh(bpy)(H)}]^+$ is endergonic for $\mathrm{MNA^+}$ reduction ($+4.96\,\mathrm{kcal\,mol^{-1}}$ at B3LYP), $[\mathrm{Fe(NSNS2A)(H)}]^-$ delivers a massive $-32.74\,\mathrm{kcal\,mol^{-1}}$ driving force to $\mathrm{MNA^+}$ and $-34.73\,\mathrm{kcal\,mol^{-1}}$ to the top Pareto-breaking thioamide coenzyme $\mathrm{CSNH_2\text{-}BNA}^+$ (which carries a $+51\,\mathrm{mV}$ oxidative-stability residual above the nicotinamide scaling line in Ref.~\cite{Pirolo2026Coenzyme}). Furthermore, $[\mathrm{Fe(NSNS2A)(H)}]^-$ reduces lumiflavin ($\mathrm{LF}$) exergonically by $-27.13\,\mathrm{kcal\,mol^{-1}}$, opening a direct, Rhodium-free electrocatalytic route to drive flavin-dependent enzymes and ene-reductases in aqueous media.
+
+\subsection{Scope, Limitations, and Falsifiable Experimental Tests}
+
+To keep our claims strictly bounded by what the calculations support, three limitations warrant explicit note. First, the present dataset establishes thermodynamic driving forces ($\Delta G_{\mathrm{rxn}}$) across stationary states rather than explicit transition-state barriers ($\Delta G^\ddagger$); kinetically, regioselectivity between $1,4$- and $1,6$-dihydropyridine reduction and competition with proton-coupled $\mathrm{H_2}$ evolution (HER) must be evaluated via explicit transition-state searches and microkinetic modeling. Second, while the closed-shell low-spin ($S=0$) manifold is the verified ground state of $[\mathrm{Fe(NSNS2A)}]^0$ and its hydride~\cite{Pirolo2026HER}, higher spin states ($S=1,2$) may become thermally accessible along the ring-recoil coordinate and should be checked with multireference or range-separated hybrid benchmarks. Third, explicit microsolvation here treats the primary inner-sphere aqua ligand ($n=1$) combined with C-PCM/ALPB continuum water; explicit second-shell hydrogen-bonding chains around the $-\mathrm{COO}^-$ arms and $\mathrm{HCOO^-}$ product could shift absolute values by $2\text{--}4\,\mathrm{kcal\,mol^{-1}}$ without altering the cross-catalyst ordering.
+
+These findings yield three concrete, falsifiable experimental predictions: (i) cyclic voltammetry of $[\mathrm{Fe(NSNS2A)}]^0$ under $\mathrm{CO_2}$ versus $\mathrm{Ar}$ at $\mathrm{pH} > 7$ should exhibit a catalytic formate wave at potentials less cathodic than $[\mathrm{Fe(cyclam)}]^{2+}$; (ii) infrared or $\mathrm{^{1}H}$ NMR spectroscopy across $\mathrm{pH} = 4 \to 8$ should resolve the disappearance of coordinated $-\mathrm{COOH}$ carbonyl stretching ($\mathrm{Fe\text{--}O_1} \approx 2.10\,\text{\AA}$) as the complex switches to the four-coordinate square-planar $[\mathrm{Fe(NSNS2A)}]^0$ state; and (iii) bulk electrolysis or chemical hydride generation of $[\mathrm{Fe(NSNS2A)(H)}]^-$ in aqueous buffer containing $\mathrm{CSNH_2\text{-}BNA}^+$ or $\mathrm{pOMe\text{-}BNA}^+$ should produce measurable $1,4$-dihydropyridine UV--vis absorption ($\lambda \approx 355\text{--}365\,\mathrm{nm}$) in the complete absence of rhodium.
+
+% =========================================================================
+% SECTION 4: CONCLUSIONS
+% =========================================================================
+\section{Conclusions}
+
+By uniting an anchor-free deductive thermodynamic framework with a $19$-state NVIDIA H100 explicit-aqua DFT dataset, we have established that the earth-abundant iron dithiadiaza hydride $[\mathrm{Fe(NSNS2A)(H)}]$ overcomes the thermodynamic limitations of both armless $\mathrm{N_2S_2}$ iron complexes and the precious-metal benchmark $[\mathrm{Cp^*Rh(bpy)(H)}]^+$. Explicit first-shell aqua saturation is essential for accurate aqueous hydricity predictions (accounting for $-34.94\,\mathrm{kcal\,mol^{-1}}$ on $[\mathrm{Fe(14aneN_2S_2)}]^{2+}$), yet $\mathrm{Fe\text{-}NSNS2A}$ bypasses external aqua capture altogether via two pH-gated intramolecular pathways: hemilabile $-\mathrm{COOH}$ clamping at $\mathrm{pH} < 5$ ($\Delta G_{\mathrm{CO_2}} = -8.11$, $\Delta G_{\mathrm{NADH}} = -25.25\,\mathrm{kcal\,mol^{-1}}$) and spring-loaded $\mathrm{Fe\text{--}N}$ ring recoil at $\mathrm{pH} > 7$ ($\Delta G_{\mathrm{CO_2}} = -15.59$, $\Delta G_{\mathrm{NADH}} = -32.74\,\mathrm{kcal\,mol^{-1}}$). Coupled directly to our previously discovered Pareto-breaking biomimetic coenzymes ($\Delta G_{\mathrm{CSNH_2\text{-}BNA^+}} = -34.73\,\mathrm{kcal\,mol^{-1}}$), this architecture defines a coherent, Rhodium-free platform for aqueous $\mathrm{CO_2}$ reduction and accessible biocatalytic cofactor regeneration.
+
+% =========================================================================
+% SECTION 5: COMPUTATIONAL DETAILS
+% =========================================================================
+\section{Computational Details}
+
+All $19$ stationary structures (hydrides, post-hydride aqua and intramolecular products, $\mathrm{H_2O}$, $\mathrm{CO_2}$, $\mathrm{HCOO^-}$, $\mathrm{MNA^+/MNAH}$, $\mathrm{pOMe\text{-}BNA^+/pOMe\text{-}BNAH}$, $\mathrm{CSNH_2\text{-}BNA^+/CSNH_2\text{-}BNAH}$, and $\mathrm{LF/LFH^-}$) were optimized using the extended tight-binding methods $\mathrm{GFN2\text{-}xTB}$ and $\mathrm{GFN1\text{-}xTB}$~\cite{Bannwarth2019} coupled with the Analytical Linearized Poisson--Boltzmann ($\mathrm{ALPB}$) implicit water solvation model~\cite{Ehlert2021}. Thermal free-energy corrections at $298.15\,\mathrm{K}$ were combined with GPU-accelerated \textit{ab initio} DFT single-point energies computed in $\mathrm{GPU4PySCF}$~\cite{Wu2024,Li2025} on an NVIDIA H100 GPU. Electronic energies were evaluated independently with both the pure GGA functional $\mathrm{PBE}$ and the hybrid functional $\mathrm{B3LYP}$ using the Ahlrichs split-valence polarized basis set $\mathrm{def2\text{-}SVP}$~\cite{Weigend2005} (with the corresponding $\mathrm{def2\text{-}ECP}$ effective core potential on Rh) and conductor-like polarizable continuum solvation ($\mathrm{C\text{-}PCM}$, water dielectric $\varepsilon = 78.355$). Programmatic Hess's-law verification, cross-functional regression ($N=10$ catalyst--acceptor pairs), and vector figure generation were executed reproducibly in Python~3 and are archived in the accompanying Zenodo release package.
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{12}
+
+\bibitem{Wiedner2016}
+E.~S.~Wiedner, M.~B.~Chambers, C.~L.~Pitman, R.~M.~Bullock, A.~J.~M.~Miller, and A.~M.~Appel,
+``Thermodynamic Hydricity of Transition Metal Hydrides,''
+\textit{Chem.\ Rev.} \textbf{2016}, \textit{116}(15), 8655--8692.
+DOI: \href{https://doi.org/10.1021/acs.chemrev.6b00168}{10.1021/acs.chemrev.6b00168}.
+
+\bibitem{Ogo2005}
+S.~Ogo, K.~Uehara, T.~Abura, Y.~Watanabe, and S.~Fukuzumi,
+``Crystal structures of organometallic aqua complexes $[\mathrm{Cp^*Rh^{III}(bpy)(OH_2)}]^{2+}$ and $[\mathrm{Cp^*Rh^{III}(6,6'\text{-}Me_2bpy)(OH_2)}]^{2+}$,''
+\textit{Appl.\ Organomet.\ Chem.} \textbf{2005}, \textit{19}, 564--568.
+DOI: \href{https://doi.org/10.1002/aoc.837}{10.1002/aoc.837}.
+
+\bibitem{Kim2017}
+J.~Kim, S.~H.~Lee, F.~Tieves, D.~S.~Choi, F.~Hollmann, C.~E.~Paul, and C.~B.~Park,
+``Correlation between the Structure and Catalytic Activity of $[\mathrm{Cp^*Rh(substituted\ bipyridine)Cl}]^+$ Complexes for NADH Regeneration,''
+\textit{Inorg.\ Chem.} \textbf{2017}, \textit{56}(3), 1207--1215.
+DOI: \href{https://doi.org/10.1021/acs.inorgchem.6b02474}{10.1021/acs.inorgchem.6b02474}.
+
+\bibitem{Hollmann2023}
+F.~Hollmann \textit{et al.},
+``Experimental insights into electrocatalytic $[\mathrm{Cp^*Rh(bpy)Cl}]^+$ mediated NADH regeneration,''
+\textit{Commun.\ Chem.} \textbf{2023}, \textit{6}, 268.
+URL: \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10725497/}{PMC10725497}.
+
+\bibitem{Shuvaev2020}
+S.~Shuvaev, T.~L.~Walker, M.~R.~J.~Elsegood, \textit{et al.},
+``Revisiting dithiadiaza macrocyclic chelators for copper-64 PET imaging,''
+\textit{Dalton Trans.} \textbf{2020}, \textit{49}, 16337--16348.
+DOI: \href{https://doi.org/10.1039/D0DT02787A}{10.1039/D0DT02787A}.
+
+\bibitem{Pirolo2026HER}
+A.~S.~Pirolo,
+``Quantum-Mechanical Repurposing of a Radiopharmaceutical Dithiadiaza Macrocycle as an Earth-Abundant Iron Hydrogen Evolution Electrocatalyst: Dual-Functional Ab Initio DFT and Solvated Tight-Binding Analysis,''
+\textit{Zenodo} \textbf{2026}, Version 1.0.
+DOI: \href{https://doi.org/10.5281/zenodo.24635752}{10.5281/zenodo.24635752}.
+
+\bibitem{Pirolo2026Coenzyme}
+A.~S.~Pirolo,
+``Dual-Manifold Quantum Thermodynamics and Pareto-Breaking Electronic Reprogramming of Biomimetic Nicotinamide and Flavin Coenzymes for Accessible Biocatalysis,''
+\textit{Zenodo} \textbf{2026}, Version 1.0.
+DOI: \href{https://doi.org/10.5281/zenodo.24647394}{10.5281/zenodo.24647394}.
+
+\bibitem{Bannwarth2019}
+C.~Bannwarth, S.~Ehlert, and S.~Grimme,
+``GFN2-xTB---An Accurate and Broadly Parametrized Self-Consistent Tight-Binding Quantum Chemical Method with Multipole Electrostatics and Density-Dependent Dispersion Contributions,''
+\textit{J.\ Chem.\ Theory Comput.} \textbf{2019}, \textit{15}(3), 1652--1671.
+DOI: \href{https://doi.org/10.1021/acs.jctc.8b01176}{10.1021/acs.jctc.8b01176}.
+
+\bibitem{Ehlert2021}
+S.~Ehlert, M.~Stahn, S.~Spicher, and S.~Grimme,
+``Robust and Efficient Implicit Solvation Model for Fast Semiempirical Methods,''
+\textit{J.\ Chem.\ Theory Comput.} \textbf{2021}, \textit{17}(7), 4250--4261.
+DOI: \href{https://doi.org/10.1021/acs.jctc.1c00471}{10.1021/acs.jctc.1c00471}.
+
+\bibitem{Weigend2005}
+F.~Weigend and R.~Ahlrichs,
+``Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn: Design and assessment of accuracy,''
+\textit{Phys.\ Chem.\ Chem.\ Phys.} \textbf{2005}, \textit{7}, 3297--3305.
+DOI: \href{https://doi.org/10.1039/b508541a}{10.1039/b508541a}.
+
+\bibitem{Wu2024}
+X.~Wu, Q.~Sun, Z.~Pu, T.~Zheng, W.~Ma, W.~Yan, X.~Yu, Z.~Wu, M.~Huo, X.~Li, W.~Ren, S.~Gong, Y.~Zhang, and W.~Gao,
+``Enhancing GPU-acceleration in the Python-based Simulations of Chemistry Framework,''
+\textit{arXiv preprint} \textbf{2024}, arXiv:2404.09452.
+DOI: \href{https://doi.org/10.48550/arXiv.2404.09452}{10.48550/arXiv.2404.09452}.
+
+\bibitem{Li2025}
+R.~Li, Q.~Sun, X.~Zhang, and G.~K.-L.~Chan,
+``Introducing GPU Acceleration into the Python-Based Simulations of Chemistry Framework,''
+\textit{J.\ Phys.\ Chem.\ A} \textbf{2025}, \textit{129}(5), 1459--1468.
+URL: \href{https://pubs.acs.org/jpcafh/article/129/5/1459/3647735/Introducing-GPU-Acceleration-into-the-Python-Based}{ACS Publications}.
+
+\end{thebibliography}
+
+% =========================================================================
+% SMALL-FONT LICENSING NOTICE AT THE VERY END OF THE PDF
+% =========================================================================
+\vspace{0.6cm}
+\noindent{\color{primary!30}\rule{\linewidth}{0.5pt}}
+\vspace{0.18cm}
+{\scriptsize\color{muted}
+\noindent\textbf{Licensing and Commercial Use Notice.}
+Copyright \copyright{} 2026 Andr\'es Sebasti\'an Pirolo (ORCID: 0009-0004-3899-1222).
+This manuscript is distributed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0).
+All accompanying software scripts, computational workflows, verification code, and structured datasets in the companion archive are strictly licensed under the \textbf{PolyForm Noncommercial License 1.0.0} (\url{https://polyformproject.org/licenses/noncommercial/1.0.0}).
+Free use is granted solely for academic research, public hospitals, and non-profit institutions. Any commercial use, industrial deployment, or proprietary integration by pharmaceutical, biotechnology, chemical, or for-profit entities strictly requires a paid commercial license and prior written authorization from Andr\'es Sebasti\'an Pirolo (\href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com}).
+}
+
+\end{document}

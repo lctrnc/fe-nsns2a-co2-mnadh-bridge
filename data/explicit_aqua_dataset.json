@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "title": "Hemilabile Pendant-Arm Activation and Spring-Loaded Ring Recoil in an Earth-Abundant Iron Dithiadiaza Hydride for Aqueous Carbon Dioxide Reduction and Rhodium-Free Coenzyme Regeneration",
+    "author": "Andrés Sebastián Pirolo",
+    "orcid": "0009-0004-3899-1222",
+    "email": "lctrnc1@gmail.com",
+    "version": "1.0",
+    "date": "2026-11-30",
+    "concept_doi": "10.5281/zenodo.24694302",
+    "cross_paper_dois": {
+      "fe_nsns2a_her": "10.5281/zenodo.24635752",
+      "coenzyme_pareto": "10.5281/zenodo.24647394"
+    },
+    "protocol": {
+      "geometry": "GFN2/GFN1-xTB with ALPB(H2O) implicit solvation",
+      "dft_single_points": "GPU4PySCF (NVIDIA H100), PBE and B3LYP / def2-SVP (def2-ECP on Rh) / C-PCM(Water)",
+      "converged_states": 19,
+      "units_energy": "kcal/mol",
+      "units_distance": "Angstrom"
+    },
+    "license_code_data": "PolyForm Noncommercial License 1.0.0",
+    "license_manuscript": "CC BY-NC-ND 4.0"
+  },
+  "reference_reaction": {
+    "equation": "HCOO- + MNA+ -> CO2 + MNAH",
+    "dG_B3LYP": -17.14,
+    "dG_PBE": -19.82
+  },
+  "catalysts": [
+    {
+      "id": "CpRh_bpy",
+      "label": "[Cp*Rh(bpy)(H)]+",
+      "short_label": "Cp*Rh(bpy)",
+      "product": "[Cp*Rh(bpy)(H2O)]2+",
+      "regime": "Precious-metal benchmark",
+      "M_H": 1.531,
+      "M_OH2": 2.34,
+      "H2O_bind_B3LYP": -5.61,
+      "dG_CO2_naked_B3LYP": 27.72,
+      "dG_CO2_B3LYP": 22.11,
+      "dG_CO2_PBE": 24.18,
+      "dG_NADH_B3LYP": 4.96,
+      "dG_NADH_PBE": 4.35,
+      "Fe_N_hydride": null,
+      "Fe_N_product": null,
+      "Fe_S_hydride": null,
+      "Fe_S_product": null,
+      "Fe_O1_hydride": null,
+      "Fe_O1_product": null,
+      "mechanism": "External H2O coordination (16e- -> 18e-)"
+    },
+    {
+      "id": "Fe_14aneN2S2",
+      "label": "[Fe(14aneN2S2)(H)]+",
+      "short_label": "Fe(14aneN2S2)",
+      "product": "[Fe(14aneN2S2)(H2O)]2+",
+      "regime": "No-arm N2S2 control",
+      "M_H": 1.48,
+      "M_OH2": 2.11,
+      "H2O_bind_B3LYP": -34.94,
+      "dG_CO2_naked_B3LYP": 41.89,
+      "dG_CO2_B3LYP": 6.95,
+      "dG_CO2_PBE": 15.1,
+      "dG_NADH_B3LYP": -10.19,
+      "dG_NADH_PBE": -4.72,
+      "Fe_N_hydride": null,
+      "Fe_N_product": null,
+      "Fe_S_hydride": null,
+      "Fe_S_product": null,
+      "Fe_O1_hydride": null,
+      "Fe_O1_product": null,
+      "mechanism": "Strong explicit H2O capture (-34.94 kcal/mol)"
+    },
+    {
+      "id": "Fe_H2NSNS2A",
+      "label": "[Fe(H2NSNS2A)(H)]+",
+      "short_label": "Fe(H2NSNS2A)\n(pH < 5)",
+      "product": "[Fe(H2NSNS2A)]2+",
+      "regime": "Protonated arms (pH < 5)",
+      "M_H": 1.473,
+      "M_OH2": null,
+      "H2O_bind_B3LYP": null,
+      "dG_CO2_naked_B3LYP": null,
+      "dG_CO2_B3LYP": -8.11,
+      "dG_CO2_PBE": -7.02,
+      "dG_NADH_B3LYP": -25.25,
+      "dG_NADH_PBE": -26.85,
+      "Fe_N_hydride": 2.57,
+      "Fe_N_product": 2.0,
+      "Fe_S_hydride": 2.24,
+      "Fe_S_product": 2.27,
+      "Fe_O1_hydride": 4.04,
+      "Fe_O1_product": 2.1,
+      "mechanism": "Hemilabile -COOH pendant-arm clamp (Fe-O1: 4.04 -> 2.10 A)"
+    },
+    {
+      "id": "Fe_NSNS2A",
+      "label": "[Fe(NSNS2A)(H)]-",
+      "short_label": "Fe(NSNS2A)\n(pH > 7)",
+      "product": "[Fe(NSNS2A)]0",
+      "regime": "Deprotonated arms (pH > 7)",
+      "M_H": 1.448,
+      "M_OH2": null,
+      "H2O_bind_B3LYP": null,
+      "dG_CO2_naked_B3LYP": null,
+      "dG_CO2_B3LYP": -15.59,
+      "dG_CO2_PBE": -12.19,
+      "dG_NADH_B3LYP": -32.74,
+      "dG_NADH_PBE": -32.02,
+      "Fe_N_hydride": 2.74,
+      "Fe_N_product": 1.99,
+      "Fe_S_hydride": 2.21,
+      "Fe_S_product": 2.23,
+      "Fe_O1_hydride": 4.46,
+      "Fe_O1_product": 4.61,
+      "mechanism": "Spring-loaded ring recoil (Fe-N: 2.74 -> 1.99 A)"
+    },
+    {
+      "id": "Fe_cyclam",
+      "label": "[Fe(cyclam)(H)]+",
+      "short_label": "Fe(cyclam)",
+      "product": "[Fe(cyclam)(H2O)]2+",
+      "regime": "All-hard N4 control",
+      "M_H": 1.481,
+      "M_OH2": 2.07,
+      "H2O_bind_B3LYP": -18.22,
+      "dG_CO2_naked_B3LYP": -4.72,
+      "dG_CO2_B3LYP": -22.94,
+      "dG_CO2_PBE": -16.11,
+      "dG_NADH_B3LYP": -40.09,
+      "dG_NADH_PBE": -35.93,
+      "Fe_N_hydride": null,
+      "Fe_N_product": null,
+      "Fe_S_hydride": null,
+      "Fe_S_product": null,
+      "Fe_O1_hydride": null,
+      "Fe_O1_product": null,
+      "mechanism": "Hard N4 aqua capture (-18.22 kcal/mol); over-hydridic"
+    }
+  ],
+  "coenzyme_bridge_Fe_NSNS2A_B3LYP": [
+    {
+      "acceptor": "CO2 -> HCOO-",
+      "family": "Carbon substrate",
+      "dG_B3LYP": -15.59,
+      "rel_to_MNA": 17.15
+    },
+    {
+      "acceptor": "Lumiflavin (LF -> LFH-)",
+      "family": "N5 Flavin",
+      "dG_B3LYP": -27.13,
+      "rel_to_MNA": 5.61
+    },
+    {
+      "acceptor": "pOMe-BNA+ -> pOMe-BNAH",
+      "family": "Pareto mNAD+",
+      "dG_B3LYP": -31.89,
+      "rel_to_MNA": 0.85
+    },
+    {
+      "acceptor": "MNA+ -> MNAH",
+      "family": "Reference mNAD+",
+      "dG_B3LYP": -32.74,
+      "rel_to_MNA": 0.0
+    },
+    {
+      "acceptor": "CSNH2-BNA+ -> CSNH2-BNAH",
+      "family": "Pareto mNAD+ (top)",
+      "dG_B3LYP": -34.73,
+      "rel_to_MNA": -1.99
+    }
+  ],
+  "audit_statistics": {
+    "max_hess_residual_B3LYP_kcal_mol": 0.01,
+    "max_hess_residual_PBE_kcal_mol": 0.01,
+    "cross_functional_n_pairs": 10,
+    "pearson_r_B3LYP_vs_PBE": 0.9868,
+    "r_squared_B3LYP_vs_PBE": 0.9737,
+    "linear_fit_slope": 1.0101,
+    "linear_fit_intercept_kcal_mol": 3.0904,
+    "mae_PBE_vs_B3LYP_kcal_mol": 3.41,
+    "rmsd_PBE_vs_B3LYP_kcal_mol": 4.25,
+    "pH_switch_dG_B3LYP_kcal_mol": -7.48,
+    "pH_switch_dG_PBE_kcal_mol": -5.17,
+    "arm_activation_vs_14aneN2S2_prot_B3LYP": -15.06,
+    "arm_activation_vs_14aneN2S2_deprot_B3LYP": -22.54
+  }
+}

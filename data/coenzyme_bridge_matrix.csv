@@ -1,0 +1,6 @@
+acceptor,family,dG_Fe_NSNS2A_B3LYP_kcal_mol,rel_to_MNA_kcal_mol
+CO2 -> HCOO-,Carbon substrate,-15.59,17.15
+Lumiflavin (LF -> LFH-),N5 Flavin,-27.13,5.61
+pOMe-BNA+ -> pOMe-BNAH,Pareto mNAD+,-31.89,0.85
+MNA+ -> MNAH,Reference mNAD+,-32.74,0.0
+CSNH2-BNA+ -> CSNH2-BNAH,Pareto mNAD+ (top),-34.73,-1.99

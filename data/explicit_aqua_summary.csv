@@ -1,0 +1,6 @@
+catalyst_id,hydride_state,product_state,regime,M_H_Angstrom,M_OH2_Angstrom,H2O_bind_B3LYP_kcal_mol,dG_CO2_B3LYP_kcal_mol,dG_CO2_PBE_kcal_mol,dG_NADH_B3LYP_kcal_mol,dG_NADH_PBE_kcal_mol,Fe_N_hydride_A,Fe_N_product_A,Fe_S_hydride_A,Fe_S_product_A,Fe_O1_hydride_A,Fe_O1_product_A,mechanism
+CpRh_bpy,[Cp*Rh(bpy)(H)]+,[Cp*Rh(bpy)(H2O)]2+,Precious-metal benchmark,1.531,2.34,-5.61,22.11,24.18,4.96,4.35,,,,,,,External H2O coordination (16e- -> 18e-)
+Fe_14aneN2S2,[Fe(14aneN2S2)(H)]+,[Fe(14aneN2S2)(H2O)]2+,No-arm N2S2 control,1.48,2.11,-34.94,6.95,15.1,-10.19,-4.72,,,,,,,Strong explicit H2O capture (-34.94 kcal/mol)
+Fe_H2NSNS2A,[Fe(H2NSNS2A)(H)]+,[Fe(H2NSNS2A)]2+,Protonated arms (pH < 5),1.473,,,-8.11,-7.02,-25.25,-26.85,2.57,2.0,2.24,2.27,4.04,2.1,Hemilabile -COOH pendant-arm clamp (Fe-O1: 4.04 -> 2.10 A)
+Fe_NSNS2A,[Fe(NSNS2A)(H)]-,[Fe(NSNS2A)]0,Deprotonated arms (pH > 7),1.448,,,-15.59,-12.19,-32.74,-32.02,2.74,1.99,2.21,2.23,4.46,4.61,Spring-loaded ring recoil (Fe-N: 2.74 -> 1.99 A)
+Fe_cyclam,[Fe(cyclam)(H)]+,[Fe(cyclam)(H2O)]2+,All-hard N4 control,1.481,2.07,-18.22,-22.94,-16.11,-40.09,-35.93,,,,,,,Hard N4 aqua capture (-18.22 kcal/mol); over-hydridic
